@@ -1,0 +1,255 @@
+export default function RabbitCleanLanding() {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const name = data.get("name");
+    const phone = data.get("phone");
+    const vehicle = data.get("vehicle");
+    const service = data.get("service");
+    const date = data.get("date");
+    const time = data.get("time");
+    const address = data.get("address");
+    const notes = data.get("notes");
+
+    const subject = encodeURIComponent(`New Booking Request — ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nVehicle: ${vehicle}\nService: ${service}\nPreferred: ${date} ${time}\nAddress: ${address}\nNotes: ${notes}`
+    );
+
+    // TODO: Replace with your email
+    window.location.href = `mailto:booking@rabbitcleanservice.com?subject=${subject}&body=${body}`;
+  };
+
+  return (
+    <div className="min-h-screen bg-neutral-50 text-neutral-900">
+      {/* Header */}
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-black text-white grid place-items-center font-bold">RC</div>
+            <div className="leading-tight">
+              <h1 className="font-semibold text-lg">Rabbit Clean Service</h1>
+              <p className="text-xs text-neutral-500">Mobile Car & Truck Detailing • Chicago +40 miles</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex items-center gap-6 text-sm">
+            <a href="#services" className="hover:text-black/70">Services</a>
+            <a href="#pricing" className="hover:text-black/70">Pricing</a>
+            <a href="#gallery" className="hover:text-black/70">Gallery</a>
+            <a href="#booking" className="hover:text-black/70">Book</a>
+          </nav>
+          <div className="flex items-center gap-3">
+            {/* TODO: Replace phone number */}
+            <a href="tel:+17730000000" className="px-4 py-2 rounded-xl border border-neutral-300 hover:bg-neutral-100 text-sm">Call</a>
+            <a href="#booking" className="px-4 py-2 rounded-xl bg-black text-white hover:bg-black/90 text-sm">Book Appointment</a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 py-16 grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Steam • Eco‑Friendly • Mobile</div>
+            <h2 className="mt-4 text-4xl md:text-5xl font-extrabold leading-tight">Mobile Interior Detailing for Cars & Trucks</h2>
+            <p className="mt-4 text-neutral-600">We come to your yard, driveway, or lot. Steam cleaning with eco‑friendly chemistry. Serving Chicago and suburbs (≈40 miles).</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#pricing" className="px-5 py-3 rounded-xl border border-neutral-300 hover:bg-neutral-100">View Pricing</a>
+              {/* TODO: Replace with real Calendly link if you have one */}
+              <a href="#booking" className="px-5 py-3 rounded-xl bg-black text-white hover:bg-black/90">Book Now</a>
+            </div>
+            <ul className="mt-6 text-sm text-neutral-600 grid grid-cols-2 gap-2 max-w-md">
+              <li>• Odor & stain removal</li>
+              <li>• Steam sanitizing</li>
+              <li>• Pet hair & salt cleanup</li>
+              <li>• Fleet & owner-operators welcome</li>
+            </ul>
+          </div>
+          <div className="md:pl-10">
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-xl">
+              <img
+                className="w-full h-full object-cover"
+                src="https://images.unsplash.com/photo-1607863680189-765d5a4f6793?q=80&w=1600&auto=format&fit=crop"
+                alt="Interior detailing"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section id="services" className="bg-white border-t border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 py-14">
+          <h3 className="text-2xl font-bold">Services</h3>
+          <p className="text-neutral-600 mt-2">Interior-only packages. Exterior wash available as add‑on when weather allows.</p>
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Quick Refresh",
+                desc: "Vacuum, wipe‑down, windows, light stains.",
+                items: ["Seats & mats vacuum", "Interior wipe‑down", "Windows inside", "Door jambs"],
+              },
+              {
+                title: "Deep Clean",
+                desc: "Full interior shampoo & steam sanitizing.",
+                items: ["Shampoo seats/carpets", "Steam clean plastics", "Odor treatment", "Vents & crevices"],
+              },
+              {
+                title: "Truck Cabin Pro",
+                desc: "Sleeper & cabin deep clean for semis.",
+                items: ["Mattress & upholstery", "Fridge/microwave wipe‑out", "Dashboard & controls", "Deodorize"],
+              },
+            ].map((s) => (
+              <div key={s.title} className="rounded-2xl border border-neutral-200 p-6 bg-neutral-50">
+                <h4 className="font-semibold text-lg">{s.title}</h4>
+                <p className="text-sm text-neutral-600 mt-1">{s.desc}</p>
+                <ul className="mt-4 text-sm text-neutral-700 space-y-1">
+                  {s.items.map((i) => (
+                    <li key={i}>• {i}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="bg-neutral-50 border-t border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 py-14">
+          <h3 className="text-2xl font-bold">Pricing</h3>
+          <p className="text-neutral-600 mt-2">Transparent pricing. Final quote may vary based on condition and pet hair level.</p>
+          <div className="mt-8 grid md:grid-cols-3 gap-6">
+            {[ 
+              { tier: "Cars (Sedan/Hatch)", price: "$140–$180", eta: "1.5–2.5h" },
+              { tier: "SUV/Minivan", price: "$180–$240", eta: "2–3.5h" },
+              { tier: "Trucks (Cabin/Sleeper)", price: "$220–$320", eta: "2–4h" },
+            ].map((p) => (
+              <div key={p.tier} className="rounded-2xl border border-neutral-200 bg-white p-6">
+                <div className="text-sm text-neutral-500">{p.tier}</div>
+                <div className="mt-2 text-3xl font-extrabold">{p.price}</div>
+                <div className="mt-1 text-xs text-neutral-500">Avg. duration: {p.eta}</div>
+                <ul className="mt-4 text-sm text-neutral-700 space-y-1">
+                  <li>• Steam & shampoo</li>
+                  <li>• Stain & odor treatment</li>
+                  <li>• Windows & plastics</li>
+                </ul>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 text-sm text-neutral-600">Add‑ons: Excess pet hair (+$30–$60), Heavy stains (+$30–$80), Ozone odor treatment (+$40), Exterior wash (weather‑permitting, +$25–$50).</div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section id="gallery" className="bg-white border-t border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 py-14">
+          <h3 className="text-2xl font-bold">Gallery</h3>
+          <p className="text-neutral-600 mt-2">Before / After from recent jobs.</p>
+          <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[ 
+              "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1619767886554-7c95c8a2f8b8?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1630431347286-6810d0c4b3ae?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1597763109035-7fcd54f2187d?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1607863680439-2d6a2b794fa4?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1551836022-4c4c79ecde51?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1617814209446-0b8c4b7aa90b?q=80&w=1600&auto=format&fit=crop",
+              "https://images.unsplash.com/photo-1625633973400-7dbb8a0f16b5?q=80&w=1600&auto=format&fit=crop",
+            ].map((src, i) => (
+              <div key={i} className="aspect-square overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100">
+                <img src={src} alt="Detailing" className="w-full h-full object-cover hover:scale-105 transition"/>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Booking */}
+      <section id="booking" className="bg-neutral-50 border-t border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 py-14">
+          <h3 className="text-2xl font-bold">Book an Appointment</h3>
+          <p className="text-neutral-600 mt-2">Fill the form — we'll confirm by call or text. For urgent same‑day, call us.</p>
+
+          <form onSubmit={handleSubmit} className="mt-6 grid md:grid-cols-2 gap-6">
+            <div className="grid gap-2">
+              <label className="text-sm">Name</label>
+              <input required name="name" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white" placeholder="John Doe"/>
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm">Phone</label>
+              <input required name="phone" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white" placeholder="+1 (773) ..."/>
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm">Vehicle</label>
+              <select name="vehicle" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white">
+                <option>Car (Sedan/Hatch)</option>
+                <option>SUV/Minivan</option>
+                <option>Truck (Cabin)</option>
+                <option>Truck (Sleeper)</option>
+              </select>
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm">Service</label>
+              <select name="service" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white">
+                <option>Quick Refresh</option>
+                <option>Deep Clean</option>
+                <option>Truck Cabin Pro</option>
+              </select>
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm">Preferred Date</label>
+              <input name="date" type="date" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white"/>
+            </div>
+            <div className="grid gap-2">
+              <label className="text-sm">Preferred Time</label>
+              <input name="time" type="time" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white"/>
+            </div>
+            <div className="md:col-span-2 grid gap-2">
+              <label className="text-sm">Service Address (optional)</label>
+              <input name="address" className="px-3 py-3 rounded-xl border border-neutral-300 bg-white" placeholder="Street, City, ZIP"/>
+            </div>
+            <div className="md:col-span-2 grid gap-2">
+              <label className="text-sm">Notes</label>
+              <textarea name="notes" rows={4} className="px-3 py-3 rounded-xl border border-neutral-300 bg-white" placeholder="Pet hair level, stains, access notes, gate code..."/>
+            </div>
+            <div className="md:col-span-2 flex flex-wrap gap-3 items-center">
+              <button type="submit" className="px-5 py-3 rounded-xl bg-black text-white hover:bg-black/90">Send Request</button>
+              {/* TODO: Replace link below with your Calendly/booking system if available */}
+              <a href="#" className="px-5 py-3 rounded-xl border border-neutral-300 hover:bg-neutral-100">Book via Calendly</a>
+              {/* TODO: Replace phone number */}
+              <a href="sms:+17730000000" className="px-5 py-3 rounded-xl border border-neutral-300 hover:bg-neutral-100">Text Us</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-white border-t border-neutral-200">
+        <div className="max-w-6xl mx-auto px-4 py-10 grid md:grid-cols-3 gap-8 items-start">
+          <div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-black text-white grid place-items-center font-bold">RC</div>
+              <div className="font-semibold">Rabbit Clean Service</div>
+            </div>
+            <p className="text-sm text-neutral-600 mt-3">Steam • Eco‑friendly • Fully mobile. Chicago +40 miles.</p>
+          </div>
+          <div className="text-sm">
+            <div className="font-semibold mb-2">Contact</div>
+            {/* TODO: Replace contact details */}
+            <div>Phone: <a className="underline" href="tel:+17730000000">(773) 000‑0000</a></div>
+            <div>Email: <a className="underline" href="mailto:booking@rabbitcleanservice.com">booking@rabbitcleanservice.com</a></div>
+            <div>Instagram · Facebook · TikTok</div>
+          </div>
+          <div className="text-sm">
+            <div className="font-semibold mb-2">Service Area</div>
+            <div>Chicago, IL + 40 miles</div>
+            <div className="text-xs text-neutral-500 mt-2">*Travel fee may apply outside city limits.</div>
+          </div>
+        </div>
+        <div className="text-center text-xs text-neutral-500 py-6 border-t">© {new Date().getFullYear()} Rabbit Clean Service. All rights reserved.</div>
+      </footer>
+    </div>
+  );
+}
